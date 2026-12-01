@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GCEE · Unioeste</title>
+<meta name="description" content="Grupo Cataratas de Eficiência Energética (GCEE): projeto de extensão da Unioeste, campus Foz do Iguaçu, que desenvolve veículos ultraeficientes movidos a hidrogênio verde.">
+<meta name="author" content="GCEE - Unioeste">
+<meta name="keywords" content="GCEE, Unioeste, Foz do Iguaçu, eficiência energética, hidrogênio verde, Shell Eco-marathon, Unila, engenharia">
+<meta name="theme-color" content="#071B46">
+<meta property="og:title" content="GCEE · Grupo Cataratas de Eficiência Energética">
+<meta property="og:description" content="Veículos ultraeficientes a hidrogênio verde, feitos por estudantes da Unioeste e da Unila em Foz do Iguaçu.">
+<meta property="og:image" content="assets/foto-inspecao-tecnica.webp">
+<link rel="icon" href="assets/gcee-passaro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: institucional e orgulhoso, como o site de uma equipe de engenharia universitária; frases curtas, fatos com fonte.
+IDEA: a página se comporta como um painel de telemetria de corrida: o traçado da pista, voltas e marcas de eficiência.
+PICTURE: foto real da equipe no topo, cortada por uma linha de pista em degradê ciano→verde, com a faixa de números da equipe.
+COLOUR and TYPE: azul-marinho Unioeste #071B46 dominante, ciano #0DA2E7 de apoio, verde #21C45D de destaque (energia); Sora nos títulos, Inter no texto, como no site atual.
+LAYOUT: topo escuro com foto, seções claras alternando branco e cinza-azulado, faixa escura na Relevância e no rodapé.
+*/
+:root{color-scheme:light dark;
+  --navy:#071B46;--navy2:#102E70;--cyan:#0DA2E7;--green:#21C45D;
+  --bg:light-dark(#ffffff,#0A1222);--soft:light-dark(#F2F6FB,#0E1930);--card:light-dark(#ffffff,#122040);
+  --ink:light-dark(#111A2E,#E9EEF7);--muted:light-dark(#56657D,#A1AEC4);--line:light-dark(#DFE6F0,#22304D);
+  --title:light-dark(#071B46,#ffffff);--link:light-dark(#0A7FC0,#4CC3F5);
+  --energy:linear-gradient(90deg,var(--cyan),var(--green));
+  --shadow:0 1px 2px rgba(7,27,70,.06),0 8px 24px rgba(7,27,70,.08);
+  --r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--link)}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);color:var(--title);letter-spacing:-.01em}
+h3{font-size:19px;color:var(--title)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.soft{background:var(--soft)}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin-top:14px}
+.kicker{font:600 14px/1 Inter,sans-serif;color:var(--cyan);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--energy)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--green);color:#04210f}
+.btn.primary:hover{box-shadow:0 8px 24px rgba(33,196,93,.35)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* barra Unioeste + cabeçalho */
+.uni{background:#04122F;color:#C7D3EA;font-size:13px;padding:8px max(5vw,16px)}
+.uni .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.uni a{color:#fff;text-decoration:none}
+.uni .soc{display:flex;gap:6px}
+.uni .soc a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:#C7D3EA}
+.uni .soc a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.uni .soc svg{width:16px;height:16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,27,70,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img.mark{width:42px;height:42px}
+.brand img.word{height:26px;width:auto}
+.brand small{display:block;font-size:11.5px;color:#AFC0DD;line-height:1.2;margin-top:3px}
+nav.menu{display:flex;align-items:center;gap:4px}
+nav.menu a{color:#DCE5F5;text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px}
+nav.menu a:hover,nav.menu a.on{color:#fff;background:rgba(255,255,255,.08)}
+nav.menu a.cta{background:var(--green);color:#04210f;margin-left:8px;padding:10px 18px;border-radius:999px;font-weight:600}
+.burger{display:none;background:none;border:0;color:#fff;width:46px;height:46px;border-radius:10px;cursor:pointer}
+.burger svg{width:26px;height:26px}
+@media(max-width:980px){
+  .burger{display:grid;place-items:center}
+  nav.menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:var(--navy);padding:8px max(5vw,16px) 20px;border-bottom:1px solid rgba(255,255,255,.1);display:none}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:14px 12px}
+  nav.menu a.cta{margin:8px 0 0;text-align:center}
+  .brand small{display:none}
+}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden;isolation:isolate}
+.hero>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,27,70,.97) 0%,rgba(7,27,70,.9) 34%,rgba(7,27,70,.45) 68%,rgba(7,27,70,.2) 100%),linear-gradient(0deg,rgba(7,27,70,.95) 0%,rgba(7,27,70,0) 42%)}
+.hero .inner{padding:clamp(64px,10vw,132px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(38px,5.6vw,64px);max-width:13ch;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:var(--energy);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(17px,1.6vw,19px);color:#D3DDF0;max-width:54ch;margin-top:20px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.track{display:block;width:100%;height:90px;margin-top:clamp(40px,6vw,72px)}
+.track path{fill:none;stroke:url(#eg);stroke-width:4;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s .3s cubic-bezier(.4,0,.2,1) forwards}
+.track circle{fill:#fff;opacity:0;animation:pop .4s 2.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);margin-top:-8px}
+.stats div{padding:24px 20px 34px;border-right:1px solid rgba(255,255,255,.1)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:700 clamp(26px,3vw,36px)/1 Sora,sans-serif;white-space:nowrap}
+.stats b small{font-size:.5em;font-weight:600;color:var(--green);margin-left:4px}
+.stats span{display:block;font-size:14px;color:#B9C7E0;margin-top:8px;max-width:24ch}
+@media(max-width:760px){.hero::before{background:linear-gradient(180deg,rgba(7,27,70,.9) 0%,rgba(7,27,70,.82) 55%,rgba(7,27,70,.96) 100%)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center}
+.about .txt p+p{margin-top:14px}
+.about .txt p{color:var(--ink);max-width:62ch}
+.fig-photo{margin:0;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--navy)}
+.fig-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fig-photo figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(7,27,70,.86);color:#fff;font-size:13.5px;padding:10px 14px;border-radius:10px;backdrop-filter:blur(4px)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.who div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.who b{display:block;font:600 15px Sora,sans-serif;color:var(--title)}
+.who span{font-size:14px;color:var(--muted)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.pillar .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:light-dark(#E8F6FD,#0F2D4A);color:var(--cyan);margin-bottom:16px}
+.pillar .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pillar p{color:var(--muted);margin-top:8px;font-size:15.5px}
+@media(max-width:900px){.about{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}}
+@media(max-width:600px){.who{grid-template-columns:1fr}.logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.logo{height:96px;padding:14px}.logo img{max-height:52px}}
+
+/* história */
+.hist{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+.hist .side{position:sticky;top:110px;align-self:start}
+.hist .side .fig-photo{margin-top:28px}
+.hist .side .fig-photo img{aspect-ratio:16/10}
+ol.tl{list-style:none;margin:0;padding:0;position:relative}
+ol.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--navy2),var(--cyan) 55%,var(--green))}
+:root[data-theme=dark] ol.tl::before{background:linear-gradient(180deg,#3B5BA8,var(--cyan) 55%,var(--green))}
+ol.tl li{position:relative;padding:0 0 30px 46px}
+ol.tl li:last-child{padding-bottom:0}
+ol.tl li::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--cyan);box-sizing:border-box}
+.soft ol.tl li::before{background:var(--soft)}
+ol.tl li.big::before{border-color:var(--green);background:var(--green);box-shadow:0 0 0 6px rgba(33,196,93,.18)}
+.tl time{font:700 15px Sora,sans-serif;color:var(--cyan);white-space:nowrap}
+.tl li.big time{color:light-dark(#139A47,var(--green))}
+.tl h3{margin:4px 0 6px}
+.tl p{color:var(--muted);font-size:15.5px;max-width:60ch}
+@media(max-width:900px){.hist{grid-template-columns:1fr}.hist .side{position:static}}
+
+/* relevância */
+.dark{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.dark::after{content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;max-width:760px;max-height:760px;border-radius:50%;background:radial-gradient(circle,rgba(13,162,231,.18),transparent 65%);pointer-events:none}
+.dark h2,.dark h3{color:#fff}
+.dark .lead{color:#C4D1E8}
+.flow{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;z-index:1}
+.flow::before{content:"";position:absolute;top:35px;left:10%;right:10%;height:3px;background:var(--energy);border-radius:3px}
+.flow li{text-align:center;padding:0 10px;position:relative}
+.flow .dot{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#0C2457;border:2px solid rgba(255,255,255,.16);display:grid;place-items:center;font:700 20px Sora,sans-serif;color:#fff;position:relative}
+.flow li:last-child .dot{background:var(--green);color:#04210f;border-color:var(--green)}
+.flow b{display:block;font:600 16px Sora,sans-serif}
+.flow span{display:block;font-size:14px;color:#AFC0DD;margin-top:4px}
+@media(max-width:860px){
+  .flow{grid-template-columns:1fr;gap:18px}
+  .flow::before{top:10px;bottom:10px;left:35px;right:auto;width:3px;height:auto;background:linear-gradient(180deg,var(--cyan),var(--green))}
+  .flow li{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;text-align:left;padding:0}
+  .flow .dot{margin:0}
+}
+.impact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px);position:relative;z-index:1}
+.impact div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:22px}
+.impact p{color:#C4D1E8;font-size:15px;margin-top:8px}
+@media(max-width:1000px){.impact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.impact{grid-template-columns:1fr}}
+
+/* notícias */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.post{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.post:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(7,27,70,.06),0 18px 40px rgba(7,27,70,.14)}
+.post .pic{aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+.post .pic img{width:100%;height:100%;object-fit:cover}
+.post .pic.art{display:grid;place-items:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#0B5E8A 100%);position:relative;overflow:hidden}
+.post .pic.art::after{content:"";position:absolute;left:-5%;right:-5%;bottom:4%;height:30%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%230DA2E7'/%3E%3Cstop offset='1' stop-color='%2321C45D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 48 C90 48 110 12 200 14 S320 54 400 20' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.85}
+.post .pic.art b{position:relative;z-index:1;margin-bottom:14%}
+.post .pic.art b{font:700 clamp(40px,5vw,56px)/1 Sora,sans-serif;color:#fff}
+.post .pic.art b small{display:block;font-size:14px;font-weight:600;color:var(--green);text-align:center;margin-top:8px}
+.post .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.post .meta{font-size:13.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.post .meta time{color:var(--cyan);font-weight:600}
+.post h3{font-size:18px;line-height:1.3}
+.post p{font-size:15px;color:var(--muted)}
+.post .more{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--link)}
+.post.feat{grid-column:span 2;flex-direction:row}
+.post.feat .pic{aspect-ratio:auto;flex:1.1}
+.post.feat .body{flex:1;padding:28px}
+.post.feat h3{font-size:clamp(20px,2vw,25px)}
+@media(max-width:1000px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}.post.feat{grid-column:span 2}}
+@media(max-width:680px){.news{grid-template-columns:1fr}.post.feat{grid-column:auto;flex-direction:column}.post.feat .pic{aspect-ratio:16/9}}
+
+/* parceiros */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:40px}
+.logo{background:#fff;border:1px solid var(--line);border-radius:12px;height:112px;display:grid;place-items:center;padding:18px 20px;text-decoration:none;position:relative;transition:transform .2s,box-shadow .2s}
+a.logo:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.logo img{max-height:62px;max-width:100%;width:auto;object-fit:contain}
+.logo span.t{font:700 18px Sora,sans-serif;color:var(--navy);text-align:center}
+.logo .nm{position:absolute;inset:auto 0 -1px 0;font-size:11.5px;color:#56657D;text-align:center;opacity:0;transition:opacity .2s}
+.logo:hover .nm,.logo:focus-visible .nm{opacity:1}
+.partner-cta{margin-top:40px;border-radius:20px;padding:clamp(28px,4vw,44px);background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 60%,#0A5C8C 100%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.partner-cta h3{color:#fff;font-size:clamp(22px,2.4vw,28px)}
+.partner-cta p{color:#C4D1E8;margin-top:8px;max-width:56ch}
+
+/* redes */
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.sc{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:var(--r);text-decoration:none;color:#fff;min-height:220px;position:relative;overflow:hidden;transition:transform .2s}
+.sc:hover{transform:translateY(-3px)}
+.sc svg.i{width:40px;height:40px}
+.sc b{font:700 22px Sora,sans-serif}
+.sc span{color:rgba(255,255,255,.85);font-size:15px}
+.sc .go{margin-top:auto;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.sc.ig{background:linear-gradient(135deg,#5B2BD0 0%,#C1358A 50%,#F5A13A 100%)}
+.sc.yt{background:linear-gradient(135deg,#B4121B,#E52D27)}
+.sc.tt{background:linear-gradient(135deg,#0B0B12 0%,#1C1C2A 100%);box-shadow:inset 3px 0 0 #25F4EE,inset -3px 0 0 #FE2C55}
+.also{margin-top:20px;color:var(--muted);font-size:15px}
+@media(max-width:860px){.socials{grid-template-columns:1fr}.sc{min-height:0}}
+
+/* rodapé */
+footer{background:#04122F;color:#B9C7E0;padding:clamp(48px,6vw,72px) max(5vw,16px) 28px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:36px}
+footer h4{font:600 15px Sora,sans-serif;color:#fff;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:#DCE5F5;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .about-f img{height:34px;width:auto;margin-bottom:16px}
+footer .about-f p{max-width:40ch}
+footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+@media(max-width:900px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .about-f{grid-column:1/-1}}
+@media(max-width:480px){footer .cols{grid-template-columns:1fr}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.track path{stroke-dashoffset:0}.track circle{opacity:1}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
+  <symbol id="tt" viewBox="0 0 24 24"><path d="M12.5.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="fb" viewBox="0 0 24 24"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 0a12 12 0 0 0-10.4 18L0 24l6.2-1.6A12 12 0 1 0 12 0zm0 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.4-.3z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M13.2 5.3 19.9 12l-6.7 6.7-1.4-1.4 4.3-4.3H4v-2h12.1l-4.3-4.3z"/></symbol>
+</svg>
+
+<div class="uni">
+  <div class="wrap">
+    <a href="https://www.unioeste.br/portal/campus-foz-do-iguacu/">Universidade Estadual do Oeste do Paraná · Campus Foz do Iguaçu</a>
+    <div class="soc" aria-label="Redes sociais">
+      <a href="https://www.instagram.com/gceeunioeste/" aria-label="Instagram"><svg class="i"><use href="#ig"/></svg></a>
+      <a href="https://www.youtube.com/@gcee.unioeste/" aria-label="YouTube"><svg class="i"><use href="#yt"/></svg></a>
+      <a href="https://www.tiktok.com/@gcee.unioeste/" aria-label="TikTok"><svg class="i"><use href="#tt"/></svg></a>
+      <a href="https://www.facebook.com/grupocataratas/" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="GCEE, início">
+      <img class="mark" src="assets/gcee-passaro.png" alt="" width="42" height="42">
+      <span><img class="word" src="assets/gcee-logo-branco.png" alt="GCEE" width="91" height="26"><small>Grupo Cataratas de Eficiência Energética</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#historia">História</a>
+      <a href="#relevancia">Relevância</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#parceiros">Parceiros</a>
+      <a href="#redes">Redes</a>
+      <a class="cta" href="#seja-parceiro">Seja parceiro</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <img class="bg" src="assets/foto-inspecao-tecnica.webp" alt="Equipe do GCEE ao lado dos protótipos depois de aprovada na inspeção técnica da Shell Eco-marathon Brasil 2025" fetchpriority="high">
+  <div class="inner wrap">
+    <div class="kicker">Projeto de extensão · Unioeste Foz do Iguaçu</div>
+    <h1>Engenharia que transforma <em>hidrogênio verde</em> em movimento</h1>
+    <p class="sub">Desde 2009, estudantes da Unioeste e da Unila projetam, constroem e pilotam veículos ultraeficientes. Hoje o GCEE leva às pistas o único carro de Conceito Urbano a hidrogênio da América Latina.</p>
+    <div class="acts">
+      <a class="btn primary" href="#historia">Conheça nossa trajetória <svg class="i"><use href="#arrow"/></svg></a>
+      <a class="btn ghost" href="#seja-parceiro">Apoie o projeto</a>
+    </div>
+  </div>
+  <svg class="track" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#0DA2E7"/><stop offset="1" stop-color="#21C45D"/></linearGradient></defs>
+    <path d="M-10 70 C 220 70 300 22 520 26 S 860 78 1080 60 S 1330 18 1450 24"/>
+    <circle cx="1386" cy="21" r="7"/>
+  </svg>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>3º<small>lugar</small></b><span>Shell Eco-marathon Americas 2026, Conceito Urbano a hidrogênio</span></div>
+      <div><b>1º<small>lugar</small></b><span>Shell Eco-marathon Brasil 2025, Conceito Urbano a hidrogênio</span></div>
+      <div><b>70<small>km/m³</small></b><span>eficiência do carro do pódio em Indianápolis</span></div>
+      <div><b>2009</b><span>ano de fundação, por alunos de Engenharia da Unioeste</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre">
+  <div class="wrap">
+    <div class="about">
+      <div class="txt reveal">
+        <div class="kicker">Sobre o GCEE</div>
+        <h2>Uma equipe universitária dedicada à mobilidade sustentável</h2>
+        <p class="lead">O Grupo Cataratas de Eficiência Energética é um projeto de extensão do Centro de Engenharias e Ciências Exatas (CECE) da Unioeste, campus Foz do Iguaçu.</p>
+        <p style="margin-top:18px">O grupo nasceu em 2009 com alunos de Engenharia Elétrica e Engenharia Mecânica. Depois vieram estudantes de Ciência da Computação da Unioeste e de Engenharia de Energia da Universidade Federal da Integração Latino-Americana (Unila).</p>
+        <p>O objetivo é desenvolver veículos ultraeficientes movidos a combustíveis sustentáveis, com foco em competições de eficiência energética, como a Maratona Universitária de Eficiência Energética (MUEE) e a Shell Eco-marathon, e levar esses veículos a exposições e eventos de divulgação científica.</p>
+        <div class="who">
+          <div><b>Unioeste</b><span>Eng. Elétrica, Eng. Mecânica e Ciência da Computação</span></div>
+          <div><b>Unila</b><span>Engenharia de Energia</span></div>
+          <div><b>Coordenação</b><span>Prof. Fernando José Gaiotto</span></div>
+        </div>
+      </div>
+      <figure class="fig-photo reveal">
+        <img src="assets/foto-equipe-vitoria.webp" alt="Integrantes do GCEE com o cheque de vencedores do Conceito Urbano a hidrogênio na Shell Eco-marathon Brasil 2025" loading="lazy">
+        <figcaption>Campeões do Conceito Urbano a hidrogênio na Shell Eco-marathon Brasil 2025, no Rio de Janeiro.</figcaption>
+      </figure>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/></svg></div>
+        <h3>Trabalho em equipe</h3>
+        <p>Estudantes de quatro cursos e duas universidades dividem o projeto, da mecânica do chassi ao software de telemetria.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Eficiência energética</h3>
+        <p>Cada grama e cada watt contam: o objetivo é rodar a maior distância possível com o mínimo de energia.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>Inovação</h3>
+        <p>Protótipos com célula a combustível de hidrogênio do tipo PEM, uma das tecnologias mais desafiadoras da competição.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="historia">
+  <div class="wrap hist">
+    <div class="side reveal">
+      <div class="kicker">Nossa história</div>
+      <h2>Mais de 15 anos de pista, oficina e laboratório</h2>
+      <p class="lead">Dos primeiros protótipos ao pódio internacional com hidrogênio verde: a trajetória do GCEE, volta a volta.</p>
+      <figure class="fig-photo">
+        <img src="assets/foto-podio.webp" alt="Equipe do GCEE no palco de premiação da Shell Eco-marathon Brasil 2025" loading="lazy">
+        <figcaption>Premiação da Shell Eco-marathon Brasil 2025.</figcaption>
+      </figure>
+    </div>
+    <ol class="tl">
+      <li class="reveal"><time>2009</time><h3>Nasce o GCEE</h3><p>Alunos de Engenharia Elétrica e Engenharia Mecânica da Unioeste, em Foz do Iguaçu, fundam o grupo para construir veículos de alta eficiência.</p></li>
+      <li class="reveal"><time>2012</time><h3>Primeira competição nos Estados Unidos</h3><p>A equipe disputa pela primeira vez uma prova em solo norte-americano.</p></li>
+      <li class="reveal"><time>2014–2016</time><h3>A virada para o elétrico</h3><p>O protótipo é convertido para propulsão elétrica e a equipe se mantém entre as melhores, com 4º, 5º e 3º lugares nesses três anos.</p></li>
+      <li class="reveal"><time>2016</time><h3>Estreia na Shell Eco-marathon</h3><p>O GCEE passa a disputar uma das principais competições de eficiência energética do mundo.</p></li>
+      <li class="reveal"><time>2023</time><h3>Investimento no hidrogênio</h3><p>O veículo a hidrogênio recebe um aporte de R$ 150 mil do Governo do Estado do Paraná.</p></li>
+      <li class="reveal"><time>2024</time><h3>Estreia com hidrogênio verde</h3><p>Na Shell Eco-marathon Brasil, no Rio de Janeiro, 22 universitários levam dois protótipos: um elétrico a bateria e o primeiro Conceito Urbano a hidrogênio da equipe, o único brasileiro na categoria.</p></li>
+      <li class="reveal big"><time>Abril de 2025</time><h3>Aprovação inédita em Indianápolis</h3><p>Na Shell Eco-marathon Americas, o GCEE é a primeira equipe latino-americana aprovada na inspeção técnica do Conceito Urbano com célula a combustível de hidrogênio, e a segunda a completar as quatro voltas do circuito.</p></li>
+      <li class="reveal big"><time>Agosto de 2025</time><h3>Campeões nacionais</h3><p>1º lugar no Conceito Urbano a hidrogênio da Shell Eco-marathon Brasil, com 60,9 km por m³, e primeira equipe da história da competição no país a completar o percurso nessa categoria. O protótipo elétrico termina em 8º lugar.</p></li>
+      <li class="reveal big"><time>Abril de 2026</time><h3>Pódio internacional</h3><p>3º lugar no Conceito Urbano a hidrogênio da Shell Eco-marathon Americas, em Indianápolis, com um carro cerca de 40 kg mais leve e eficiência de 70 km por m³ de hidrogênio.</p></li>
+      <li class="reveal"><time>2026</time><h3>Frota ampliada</h3><p>O grupo volta ao Rio de Janeiro com dois veículos a hidrogênio e leva o protótipo ao Paraná Faz Ciência, ao Festival Iguassu Inova e a outros eventos.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band dark" id="relevancia">
+  <div class="wrap">
+    <div class="kicker">Relevância do projeto</div>
+    <h2>Um carro que só solta água pelo escapamento</h2>
+    <p class="lead">O hidrogênio usado pelo GCEE é verde: produzido a partir da água, com energia renovável, na Planta Experimental do Itaipu Parquetec. A célula a combustível transforma esse hidrogênio em eletricidade, e o único resíduo é vapor de água.</p>
+    <ol class="flow" aria-label="Como funciona o carro a hidrogênio">
+      <li><div class="dot">H₂O</div><div><b>Água</b><span>matéria-prima do combustível</span></div></li>
+      <li><div class="dot">⚡</div><div><b>Eletrólise</b><span>com energia renovável, no Itaipu Parquetec</span></div></li>
+      <li><div class="dot">H₂</div><div><b>Hidrogênio verde</b><span>armazenado no veículo</span></div></li>
+      <li><div class="dot">PEM</div><div><b>Célula a combustível</b><span>gera eletricidade para o motor elétrico</span></div></li>
+      <li><div class="dot">H₂O</div><div><b>Só vapor de água</b><span>nenhum outro poluente no escapamento</span></div></li>
+    </ol>
+    <div class="impact">
+      <div class="reveal"><h3>Descarbonização</h3><p>Pesquisa aplicada para tornar o hidrogênio verde viável na mobilidade e reduzir as emissões da frota.</p></div>
+      <div class="reveal"><h3>Formação na prática</h3><p>Os estudantes aplicam engenharia mecânica, elétrica e computação num projeto real, com prazos e regulamento internacional.</p></div>
+      <div class="reveal"><h3>Ciência para todos</h3><p>O protótipo vai a feiras e eventos como FiCiências, Paraná Faz Ciência e Expo Favela Innovation, aproximando a universidade da sociedade.</p></div>
+      <div class="reveal"><h3>Integração regional</h3><p>Unioeste e Unila juntas na tríplice fronteira, com apoio de Itaipu, do Itaipu Parquetec e do Governo do Paraná.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="noticias">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker">Notícias</div><h2>O GCEE na imprensa</h2></div>
+      <a class="btn" style="color:var(--link);padding:0" href="https://www.unioeste.br/portal/central-de-noticias/">Central de notícias da Unioeste <svg class="i"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="news" id="news"></div>
+  </div>
+</section>
+
+<section class="band soft" id="parceiros">
+  <div class="wrap">
+    <div class="kicker">Patrocinadores e apoiadores</div>
+    <h2>Quem acelera com a gente</h2>
+    <p class="lead">Empresas e instituições que tornam possível construir, transportar e competir com os protótipos do GCEE.</p>
+    <div class="logos" id="logos"></div>
+    <div class="partner-cta" id="seja-parceiro">
+      <div>
+        <h3>Quer ser parceiro do GCEE?</h3>
+        <p>Apoie a formação de engenheiros e a pesquisa em hidrogênio verde. Sua marca vai junto com a equipe para as pistas, os eventos e as redes sociais.</p>
+      </div>
+      <a class="btn primary" href="https://wa.me/5544999001713"><svg class="i"><use href="#wa"/></svg> Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="redes">
+  <div class="wrap">
+    <div class="kicker">Redes sociais</div>
+    <h2>Acompanhe a equipe de perto</h2>
+    <p class="lead">Bastidores da oficina, testes de pista e as viagens de competição.</p>
+    <div class="socials">
+      <a class="sc ig reveal" href="https://www.instagram.com/gceeunioeste/"><svg class="i"><use href="#ig"/></svg><div><b>Instagram</b><br><span>@gceeunioeste</span></div><span class="go">Seguir <svg class="i"><use href="#arrow"/></svg></span></a>
+      <a class="sc yt reveal" href="https://www.youtube.com/@gcee.unioeste/"><svg class="i"><use href="#yt"/></svg><div><b>YouTube</b><br><span>@gcee.unioeste</span></div><span class="go">Inscrever-se <svg class="i"><use href="#arrow"/></svg></span></a>
+      <a class="sc tt reveal" href="https://www.tiktok.com/@gcee.unioeste/"><svg class="i"><use href="#tt"/></svg><div><b>TikTok</b><br><span>@gcee.unioeste</span></div><span class="go">Seguir <svg class="i"><use href="#arrow"/></svg></span></a>
+    </div>
+    <p class="also">Também estamos no <a href="https://www.facebook.com/grupocataratas/">Facebook</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="about-f">
+        <img src="assets/gcee-logo-branco.png" alt="GCEE" width="120" height="34">
+        <p>Grupo Cataratas de Eficiência Energética: projeto de extensão do Centro de Engenharias e Ciências Exatas da Unioeste, campus Foz do Iguaçu, em parceria com a Unila.</p>
+        <p style="margin-top:14px">Av. Tarquínio Joslin dos Santos, 1300<br>Foz do Iguaçu, Paraná</p>
+      </div>
+      <div><h4>Navegação</h4><ul><li><a href="#sobre">Sobre</a></li><li><a href="#historia">História</a></li><li><a href="#relevancia">Relevância</a></li><li><a href="#noticias">Notícias</a></li><li><a href="#parceiros">Parceiros</a></li></ul></div>
+      <div><h4>Instituições</h4><ul><li><a href="https://www.unioeste.br/">Unioeste</a></li><li><a href="https://www.unioeste.br/portal/campus-foz-do-iguacu/">Campus Foz do Iguaçu</a></li><li><a href="https://www.unila.edu.br/">Unila</a></li><li><a href="https://www.shellecomarathon.com/">Shell Eco-marathon</a></li></ul></div>
+      <div><h4>Contato</h4><ul><li><a href="https://wa.me/5544999001713">WhatsApp: (44) 99900-1713</a></li><li><a href="https://www.instagram.com/gceeunioeste/">Instagram</a></li><li><a href="https://www.youtube.com/@gcee.unioeste/">YouTube</a></li><li><a href="https://www.tiktok.com/@gcee.unioeste/">TikTok</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© <span id="yr">2026</span> GCEE · Unioeste. Todos os direitos reservados.</span><span>Feito pela equipe GCEE</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const news = [
+    { feat: true, img: "assets/foto-parana-faz-ciencia.webp", alt: "Protótipo a hidrogênio do GCEE em exposição no Paraná Faz Ciência", date: "11 nov. 2026", src: "Unioeste",
+      title: "Veículo movido a hidrogênio da Unioeste é destaque no Paraná Faz Ciência",
+      text: "O GCEE apresentou o carro a hidrogênio verde no evento e relembrou o 1º lugar no Brasil e o 3º lugar em Indianápolis.",
+      url: "https://www.unioeste.br/portal/central-de-noticias/86348-veiculo-movido-a-hidrogenio-da-unioeste-e-destaque-no-parana-faz-ciencia" },
+    { art: ["3º", "Indianápolis 2026"], date: "abr. 2026", src: "100fronteiras",
+      title: "Equipe de Foz conquista 3º lugar mundial em eficiência energética",
+      text: "GCEE sobe ao pódio do Conceito Urbano a hidrogênio na Shell Eco-marathon Americas.",
+      url: "https://100fronteiras.com/inovacao/noticia/equipe-de-foz-conquista-3o-lugar-mundial-em-eficiencia-energetica/" },
+    { art: ["EUA", "rumo a Indianápolis"], date: "31 mar. 2026", src: "Agência Estadual de Notícias",
+      title: "Equipe de estudantes da Unioeste participa de maratona de tecnologia nos EUA",
+      text: "Delegação de nove integrantes leva o único Conceito Urbano a hidrogênio da América Latina.",
+      url: "https://www.parana.pr.gov.br/aen/Noticia/Equipe-de-estudantes-da-Unioeste-participa-de-maratona-de-tecnologia-nos-EUA" },
+    { img: "assets/foto-equipe-vitoria.webp", alt: "Equipe do GCEE com o cheque de campeã do Conceito Urbano a hidrogênio", date: "ago. 2025", src: "Unioeste",
+      title: "Unioeste é campeã na Shell Eco-marathon com carro movido a hidrogênio",
+      text: "Vitória no Conceito Urbano garante a vaga para a etapa internacional de 2026.",
+      url: "https://www.unioeste.br/portal/central-de-noticias/81305-unioeste-e-campea-na-shell-eco-marathon-com-carro-movido-a-hidrogenio" },
+    { art: ["1ª", "da América Latina"], date: "9 abr. 2025", src: "Agência Estadual de Notícias",
+      title: "Carro a hidrogênio de alunos da Unioeste tem classificação inédita no Shell Eco-Marathon",
+      text: "Primeira equipe latino-americana aprovada na inspeção técnica da categoria em Indianápolis.",
+      url: "https://www.parana.pr.gov.br/aen/Noticia/Carro-hidrogenio-de-alunos-da-Unioeste-tem-classificacao-inedita-no-Shell-Eco-Marathon" }
+  ];
+  const partners = [
+    ["Shell", "shell", "https://www.shell.com.br/"],
+    ["Itaipu Binacional", "itaipu", "https://www.itaipu.gov.br/"],
+    ["Itaipu Parquetec", "pti", "https://www.pti.org.br/"],
+    ["Governo do Paraná", "gov-pr", "https://www.pr.gov.br/"],
+    ["XBRI Pneus", "xbri", "https://www.xbri.com.br/"],
+    ["Swagelok", "swagelok", "https://www.swagelok.com/"],
+    ["Horizon Fuel Cell", "horizon", "https://www.horizonfuelcell.com/"],
+    ["Leser", "leser", "https://www.leser.com/"],
+    ["H2 Helium", "h2helium", ""],
+    ["Unila", "unila", "https://www.unila.edu.br/"],
+    ["Fundep", "fundep", ""],
+    ["Labmaker Iguaçu", "labmaker", ""],
+    ["LabIoT Unioeste", "labiot", ""],
+    ["Receita Federal", "receita-federal", "https://www.gov.br/receitafederal/pt-br"],
+    ["Altair Cycles", "altair-cycles", ""],
+    ["3Di Engenharia", "", ""]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  document.getElementById("news").innerHTML = news.map(n => `
+    <a class="post${n.feat ? " feat" : ""} reveal" href="${esc(n.url)}">
+      ${n.img ? `<div class="pic"><img src="${esc(n.img)}" alt="${esc(n.alt)}" loading="lazy"></div>`
+              : `<div class="pic art" aria-hidden="true"><b>${esc(n.art[0])}<small>${esc(n.art[1])}</small></b></div>`}
+      <div class="body">
+        <div class="meta"><time>${esc(n.date)}</time><span>· ${esc(n.src)}</span></div>
+        <h3>${esc(n.title)}</h3>
+        <p>${esc(n.text)}</p>
+        <span class="more">Ler matéria →</span>
+      </div>
+    </a>`).join("");
+
+  document.getElementById("logos").innerHTML = partners.map(([name, file, url]) => {
+    const inner = file ? `<img src="assets/parceiros/${esc(file)}.png" alt="${esc(name)}" loading="lazy">` : `<span class="t">${esc(name)}</span>`;
+    const label = file ? `<span class="nm">${esc(name)}</span>` : "";
+    return url ? `<a class="logo" href="${esc(url)}" title="${esc(name)}">${inner}${label}</a>` : `<div class="logo" title="${esc(name)}">${inner}${label}</div>`;
+  }).join("");
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  const burger = document.getElementById("burger"), menu = document.getElementById("menu");
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+
+  const links = [...menu.querySelectorAll('a[href^="#"]:not(.cta)')];
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach(s => spy.observe(s));
+
+  const rev = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rev.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach(el => rev.observe(el));
+}
+</script>
+</body>
+</html>
