@@ -5,7 +5,9 @@ Site estático (HTML + CSS + JavaScript puro, sem dependências nem etapa de bui
 ## Estrutura
 
 ```
-index.html                 página completa (todas as seções)
+index.html                 estrutura e textos de todas as seções
+css/style.css              estilos (cores, layout, responsivo, modo escuro)
+js/script.js               notícias, parceiros, menu e animações
 assets/
   gcee-logo.png            logo colorido (fundo transparente)
   gcee-logo-branco.png     logo para fundos escuros
@@ -16,15 +18,15 @@ assets/
 
 ## Como editar
 
-Tudo está no `index.html`.
+Textos e seções ficam no `index.html`; notícias e parceiros no `js/script.js`; cores no `css/style.css`.
 
-- **Notícias:** no fim do arquivo, no `<script>`, edite a lista `news`. Cada notícia tem `date`, `src` (veículo), `title`, `text` e `url`.
+- **Notícias:** em `js/script.js`, edite a lista `news`. Cada notícia tem `date`, `src` (veículo), `title`, `text` e `url`.
   Use `img: "assets/sua-foto.webp"` para mostrar uma foto, ou `art: ["3º", "Indianápolis 2026"]` para um cartão com destaque em texto.
   Coloque `feat: true` em uma só notícia para ela aparecer grande. Mantenha **5 notícias** (ou 8, 11…) para a grade fechar sem buracos.
 - **Parceiros:** edite a lista `partners` (`["Nome", "arquivo-do-logo-sem-.png", "https://site"]`). Coloque o logo em `assets/parceiros/`.
   Sem logo, deixe o 2º campo vazio (`""`) e aparece o nome em texto; sem site, deixe o 3º campo vazio.
 - **História:** a linha do tempo fica na seção `id="historia"`, um `<li>` por marco. A classe `big` destaca o marco em verde.
-- **Cores:** no topo do `<style>`: `--navy` (#071B46), `--cyan` (#0DA2E7), `--green` (#21C45D).
+- **Cores:** no topo de `css/style.css`: `--navy` (#071B46), `--cyan` (#0DA2E7), `--green` (#21C45D).
 
 ## Como publicar no gcee.unioeste.br
 
