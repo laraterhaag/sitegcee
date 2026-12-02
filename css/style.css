@@ -214,6 +214,14 @@ footer .bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding
 @media(max-width:900px){footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}footer .about-f{grid-column:1/-1}}
 @media(max-width:480px){footer .cols{grid-template-columns:1fr}}
 
+/* seleção de texto: só o conteúdo de leitura pode ser selecionado */
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+main h1,main h2,main h3,main p,main li,.who span,figcaption,footer p{-webkit-user-select:text;user-select:text}
+main a,main a *,button,.kicker,.stats *,.flow .dot,.post .meta *{-webkit-user-select:none;user-select:none}
+img,svg{-webkit-user-drag:none}
+::selection{background:rgba(13,162,231,.28)}
+.hero ::selection,.dark ::selection,footer ::selection{background:rgba(33,196,93,.5);color:#fff}
+
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.track path{stroke-dashoffset:0}.track circle{opacity:1}.reveal{opacity:1;transform:none}}
