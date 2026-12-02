@@ -11,7 +11,7 @@ js/script.js               notícias, parceiros, menu e animações
 assets/
   gcee-logo.png            logo colorido (fundo transparente)
   gcee-logo-branco.png     logo para fundos escuros
-  gcee-passaro.png         símbolo (também usado como favicon)
+  gcee-escudo.png          escudo do tucano (também usado como favicon)
   foto-*.webp              fotos da equipe
   parceiros/*.png          logos dos patrocinadores
 ```
