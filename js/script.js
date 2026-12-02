@@ -31,7 +31,7 @@
     ["Horizon Fuel Cell", "horizon", "https://www.horizonfuelcell.com/"],
     ["Leser", "leser", "https://www.leser.com/"],
     ["H2 Helium", "h2helium", ""],
-    ["Unila", "unila", "https://www.unila.edu.br/"],
+    ["Unila", "unila", "https://portal.unila.edu.br/"],
     ["Fundep", "fundep", ""],
     ["Labmaker Iguaçu", "labmaker", ""],
     ["LabIoT Unioeste", "labiot", ""],
