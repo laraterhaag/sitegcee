@@ -59,6 +59,45 @@
     return url ? `<a class="logo" href="${esc(url)}" title="${esc(name)}">${inner}${label}</a>` : `<div class="logo" title="${esc(name)}">${inner}${label}</div>`;
   }).join("");
 
+  const car = document.getElementById("galeria");
+  if (car) {
+    const track = car.querySelector(".slides"), slides = [...track.children], dotBox = car.querySelector(".dots");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    dotBox.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Ir para a foto ${i + 1} de ${slides.length}"></button>`).join("");
+    const dots = [...dotBox.children];
+    let cur = 0, raf = 0, timer = 0, hover = false, visible = false;
+    const go = i => {
+      cur = (i + slides.length) % slides.length;
+      track.scrollTo({ left: cur * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    };
+    const mark = () => {
+      cur = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === cur ? "true" : "false"));
+    };
+    const restart = () => {
+      clearInterval(timer);
+      if (!reduce) timer = setInterval(() => { if (!hover && visible && !document.hidden) go(cur + 1); }, 5000);
+    };
+    track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(mark); }, { passive: true });
+    car.querySelector(".prev").addEventListener("click", () => { go(cur - 1); restart(); });
+    car.querySelector(".next").addEventListener("click", () => { go(cur + 1); restart(); });
+    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); restart(); }));
+    track.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); restart(); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); restart(); }
+    });
+    car.addEventListener("mouseenter", () => { hover = true; });
+    car.addEventListener("mouseleave", () => { hover = false; });
+    car.addEventListener("focusin", () => { hover = true; });
+    car.addEventListener("focusout", () => { hover = false; });
+    track.addEventListener("touchstart", restart, { passive: true });
+    window.addEventListener("resize", () => track.scrollTo({ left: cur * track.clientWidth }));
+    const seen = new IntersectionObserver(([en]) => { visible = en.isIntersecting; });
+    seen.observe(car);
+    mark();
+    restart();
+  }
+
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   const burger = document.getElementById("burger"), menu = document.getElementById("menu");
